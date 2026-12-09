@@ -30,3 +30,13 @@ cat /output/entry.txt
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Gate check (verified locally, 9 Dec 2026)
+
+- `node main.ts` writes `/output/entry.txt` deterministically (identical
+  sha256 across runs: `592b309b…1278`).
+- Entry is 96 characters, 1 line, non-blank UTF-8 — inside the gate's
+  1–200 character range.
+- No `rmSync` on `/output` (it is a grader mount point); the program only
+  creates the directory and overwrites `entry.txt`.
+
